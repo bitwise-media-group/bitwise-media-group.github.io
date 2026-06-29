@@ -8,5 +8,8 @@
     customizations compose with home.html. Fonts (Hanken Grotesk / JetBrains Mono) are loaded by the theme `font:`
     config. #} {% extends "base.html" %} {% block extrahead %}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Cloudflare Turnstile (bot protection for the signup form). Loaded in <head> via extrahead so it persists across
+    Material instant navigation; render=explicit lets home.html control widget rendering on each page render. -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     {% endblock %}
 </head>

@@ -239,6 +239,14 @@ block tabs %} {{ super() }}
                     />
                 </label>
                 <button type="submit" class="bw-btn bw-btn--primary">Notify me</button>
+                <!-- Cloudflare Turnstile widget. data-sitekey is the PUBLIC site key (safe to commit); replace the
+                placeholder before launch. Invisible until a challenge is needed (interaction-only). -->
+                <div
+                    id="bw-turnstile"
+                    class="bw-turnstile"
+                    data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY"
+                    data-appearance="interaction-only"
+                ></div>
             </form>
             <div class="bw-signup__ok bw-hidden" id="bw-signup-ok">
                 <svg
@@ -255,25 +263,143 @@ block tabs %} {{ super() }}
                 </svg>
                 You're on the list. Cheers!
             </div>
+            <div class="bw-signup__pending bw-hidden" id="bw-signup-pending">
+                <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                Almost there — check your inbox and click the confirmation link.
+            </div>
+            <div class="bw-signup__err bw-hidden" id="bw-signup-err" role="alert"></div>
         </div>
     </section>
 </div>
 <script>
-    // Newsletter signup. No backend is wired yet, so this just swaps in the
-    // confirmation state client-side (faithful to the design-system mock). Wire
-    // the form `action`/`fetch` to a real provider before launch. Delegated on
-    // document so it survives zensical's instant navigation.
-    document.addEventListener("submit", function (e) {
-        var form = e.target.closest("#bw-signup-form");
-        if (!form) return;
-        e.preventDefault();
-        if (!form.checkValidity()) {
-            form.reportValidity();
-            return;
+    // Newsletter signup, wired to the bw-signup Cloudflare Worker. Double opt-in:
+    // POST the email + Turnstile token; the Worker emails a magic link and we show
+    // a "check your inbox" state. The confirmed state (#bw-signup-ok) is shown only
+    // when the magic link redirects back with ?confirmed=1. The submit listener is
+    // delegated on document and per-render work runs via Material's document$ so it
+    // all survives zensical's instant navigation. Set up exactly once.
+    (function () {
+        if (window.__bwSignupInit) return;
+        window.__bwSignupInit = true;
+
+        var WORKER = "https://api.bitwisemedia.uk";
+        var widgetId = null;
+
+        function show(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.remove("bw-hidden");
         }
-        form.classList.add("bw-hidden");
-        var ok = document.getElementById("bw-signup-ok");
-        if (ok) ok.classList.remove("bw-hidden");
-    });
+        function hide(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.add("bw-hidden");
+        }
+        function fail(msg) {
+            var el = document.getElementById("bw-signup-err");
+            if (el) {
+                el.textContent = msg;
+                el.classList.remove("bw-hidden");
+            }
+        }
+        function errorMessage(code) {
+            if (code === "rate_limited") return "Too many attempts — please wait a moment and try again.";
+            if (code === "captcha_failed") return "The verification check failed — please try again.";
+            if (code === "invalid_email") return "That email doesn't look right — please check it.";
+            return "Something went wrong — please try again.";
+        }
+
+        // Render the Turnstile widget into the (freshly swapped) form DOM. Guarded
+        // so each page render renders it at most once.
+        function renderWidget() {
+            var box = document.getElementById("bw-turnstile");
+            if (!box || box.dataset.rendered || !window.turnstile) return;
+            widgetId = window.turnstile.render(box, { sitekey: box.dataset.sitekey });
+            box.dataset.rendered = "1";
+        }
+
+        // When the magic link redirects back with ?confirmed=…, reflect the outcome.
+        function handleConfirmedParam() {
+            var c = new URLSearchParams(location.search).get("confirmed");
+            if (!c) return;
+            hide("bw-signup-pending");
+            if (c === "1" || c === "already") {
+                hide("bw-signup-form");
+                show("bw-signup-ok");
+            } else if (c === "expired") {
+                fail("That link expired — pop your email in again.");
+            } else {
+                fail("That link wasn't valid — try signing up again.");
+            }
+        }
+
+        function onRender() {
+            renderWidget();
+            handleConfirmedParam();
+        }
+
+        // document$ replays the current document on subscribe and emits again on
+        // every instant navigation, so onRender runs on each page render.
+        if (window.document$ && window.document$.subscribe) {
+            window.document$.subscribe(onRender);
+        } else {
+            document.addEventListener("DOMContentLoaded", onRender);
+            onRender();
+        }
+
+        document.addEventListener("submit", function (e) {
+            var form = e.target.closest("#bw-signup-form");
+            if (!form) return;
+            e.preventDefault();
+            hide("bw-signup-err");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            var token = window.turnstile && widgetId != null ? window.turnstile.getResponse(widgetId) : "";
+            if (!token) {
+                fail("Please complete the verification check and try again.");
+                return;
+            }
+            var email = form.querySelector('input[name="email"]').value.trim();
+            var btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            fetch(WORKER + "/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, turnstileToken: token }),
+            })
+                .then(function (r) {
+                    return r.json().then(function (j) {
+                        return { ok: r.ok, body: j };
+                    });
+                })
+                .then(function (res) {
+                    if (res.ok && res.body && res.body.ok) {
+                        hide("bw-signup-form");
+                        show("bw-signup-pending");
+                    } else {
+                        fail(errorMessage(res.body && res.body.error));
+                        if (window.turnstile && widgetId != null) window.turnstile.reset(widgetId);
+                    }
+                })
+                .catch(function () {
+                    fail("Something went wrong — please try again.");
+                })
+                .finally(function () {
+                    btn.disabled = false;
+                });
+        });
+    })();
 </script>
 {% endblock %} {% block content %}{% endblock %}

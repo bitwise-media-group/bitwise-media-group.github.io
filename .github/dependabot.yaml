@@ -64,6 +64,23 @@ updates:
         patterns:
           - "*"
 
+  # The bw-signup Worker's own npm deps (worker/package.json + lockfile) —
+  # currently just wrangler, the Cloudflare deploy tool.
+  - package-ecosystem: npm
+    directory: /worker
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      worker:
+        patterns:
+          - "*"
+
   # uv project deps (pyproject.toml + uv.lock) — currently just zensical, which
   # builds and publishes the documentation site. Treated as build tooling.
   - package-ecosystem: uv

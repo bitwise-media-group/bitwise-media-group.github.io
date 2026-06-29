@@ -1,0 +1,15 @@
+{
+  "name": "bw-signup-worker",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Cloudflare Worker for the landing-page notify-me signup form",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply bw-signup --local",
+    "migrate:remote": "wrangler d1 migrations apply bw-signup --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

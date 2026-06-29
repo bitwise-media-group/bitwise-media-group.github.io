@@ -3,3 +3,6 @@ site/
 .cache/
 
 node_modules/
+
+# wrangler local state (worker/)
+.wrangler/

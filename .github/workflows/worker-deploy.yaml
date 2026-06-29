@@ -1,0 +1,57 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# Deploys the bw-signup Cloudflare Worker (worker/) — the backend for the
+# landing-page "Notify me" signup form. Independent of the Zensical/GitHub Pages
+# release pipeline (release.yaml); runs only when worker/ changes.
+#
+# Requires repo secrets CLOUDFLARE_API_TOKEN (scoped to Workers Scripts + D1
+# edit) and CLOUDFLARE_ACCOUNT_ID. The app secrets (TURNSTILE_SECRET,
+# RESEND_API_KEY) are set out-of-band with `wrangler secret put`, never in CI.
+#
+# Actions are pinned to a full commit SHA (tag in the comment) so a moved tag
+# can never change what runs; Dependabot (github-actions) keeps the pins fresh.
+name: Deploy Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - ".github/workflows/worker-deploy.yaml"
+  workflow_dispatch:
+
+# The wrangler steps authenticate with the Cloudflare API token, not the
+# GITHUB_TOKEN, so read-only repo access is all this needs.
+permissions:
+  contents: read
+
+# Never run two deploys of the same Worker concurrently.
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - name: Apply D1 migrations
+        run: npx wrangler d1 migrations apply bw-signup --remote
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy Worker
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

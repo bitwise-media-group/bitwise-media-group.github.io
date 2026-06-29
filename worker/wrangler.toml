@@ -1,0 +1,40 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# Cloudflare Worker backing the landing-page "Notify me" form. Deployed
+# independently of the Zensical/GitHub Pages site (see
+# .github/workflows/worker-deploy.yaml). Secrets are NOT here — set them with
+# `wrangler secret put` (TURNSTILE_SECRET, RESEND_API_KEY).
+
+name = "bw-signup"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+# Public, non-secret configuration.
+[vars]
+ALLOWED_ORIGIN = "https://oss.bitwisemedia.uk"
+SITE_URL = "https://oss.bitwisemedia.uk/"
+FROM_EMAIL = "BitWise Media Group <noreply@mail.bitwisemedia.uk>"
+EMAIL_PROVIDER = "resend"
+TOKEN_TTL_SECONDS = "86400"
+
+# Branded endpoint. Requires the bitwisemedia.uk zone on Cloudflare; on deploy
+# wrangler provisions the api.bitwisemedia.uk hostname and its TLS cert. Until
+# the zone is on Cloudflare, comment this out and use the *.workers.dev URL.
+routes = [{ pattern = "api.bitwisemedia.uk", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bw-signup"
+database_id = "REPLACE_WITH_D1_DATABASE_ID" # from `wrangler d1 create bw-signup`
+migrations_dir = "migrations"
+
+# Per-IP rate limit for POST /subscribe (5 requests / 60s). The ratelimit
+# binding is still unstable, hence [[unsafe.bindings]]. namespace_id is an
+# arbitrary but stable identifier within the account.
+[[unsafe.bindings]]
+name = "SUBSCRIBE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

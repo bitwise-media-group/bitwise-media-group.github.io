@@ -12,3 +12,8 @@
 # Lockfiles managed by their tools.
 /package-lock.json
 /uv.lock
+/worker/package-lock.json
+
+# Cloudflare Worker toolchain / runtime directories.
+/worker/node_modules/
+/worker/.wrangler/
