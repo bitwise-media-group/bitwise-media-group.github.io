@@ -1,0 +1,58 @@
+<!--
+ Copyright 2026 Bitwise Media Group Ltd
+ SPDX-License-Identifier: MIT
+-->
+
+{#- overrides/partials/header.html — BitWise org header. Drops the stock logo and renders the site name as the
+terracotta "BITWISE / MEDIA GROUP" wordmark lockup (logo mark + stacked type), linking home. A desktop-only in-page
+section nav and a "get notified" CTA sit alongside it. Styling lives in docs/stylesheets/extra.css (.bw-headmark /
+.bw-secnav). -#} {% set class = "md-header" %} {% if "navigation.tabs.sticky" in features %} {% set class = class ~ "
+md-header--shadow md-header--lifted" %} {% elif "navigation.tabs" not in features %} {% set class = class ~ "
+md-header--shadow" %} {% endif %}
+<header class="{{ class }}" data-md-component="header">
+    <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+        <label class="md-header__button md-icon" for="__drawer" aria-label="{{ lang.t('nav') }}">
+            {% set icon = config.theme.icon.menu or "material/menu" %} {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        <div class="md-header__title" data-md-component="header-title">
+            <div class="md-header__ellipsis">
+                <div class="md-header__topic">
+                    <span class="md-ellipsis">
+                        <a
+                            href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}"
+                            title="{{ config.site_name | e }}"
+                            class="bw-headmark"
+                            aria-label="{{ config.site_name }}"
+                        >
+                            <img src="{{ 'assets/logo-mark.svg' | url }}" alt="" />
+                            <span class="bw-headmark__text">
+                                <span class="bw-headmark__name">BITWISE</span>
+                                <span class="bw-headmark__sub">MEDIA GROUP</span>
+                            </span>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <nav class="bw-secnav" aria-label="Sections">
+            <a href="{{ nav.homepage.url | url }}#podcast">Podcast</a>
+            <a href="{{ nav.homepage.url | url }}#oss">Open source</a>
+            <a href="{{ nav.homepage.url | url }}#about">About</a>
+        </nav>
+        {% if config.theme.palette %} {% if not config.theme.palette is mapping %} {% include "partials/palette.html" %}
+        {% endif %} {% endif %} {% if not config.theme.palette is mapping %} {% include
+        "partials/javascripts/palette.html" %} {% endif %} {% if config.extra.alternate %} {% include
+        "partials/alternate.html" %} {% endif %} {% if "search" in config.plugins %} {% set search =
+        config.plugins["search"] | attr("config") %} {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search" aria-label="{{ lang.t('search') }}">
+            {% set icon = config.theme.icon.search or "material/magnify" %} {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %} {% endif %} {% endif %}
+        <div class="md-header__source">{% if config.repo_url %} {% include "partials/source.html" %} {% endif %}</div>
+        <a class="bw-btn bw-btn--primary bw-btn--sm bw-header-cta" href="{{ nav.homepage.url | url }}#signup">
+            Get notified
+        </a>
+    </nav>
+    {% if "navigation.tabs.sticky" in features %} {% if "navigation.tabs" in features %} {% include "partials/tabs.html"
+    %} {% endif %} {% endif %}
+</header>
