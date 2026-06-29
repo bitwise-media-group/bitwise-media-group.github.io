@@ -1,0 +1,15 @@
+# Changelog
+
+## [0.2.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.1.0...v0.2.0) (2026-06-29)
+
+
+### Features
+
+* initial Zensical documentation site ([4c3b46e](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/4c3b46e52e8695e4f089a31b235b9ea0873719fb))
+* **signup:** add double opt-in backend for the notify-me form ([83293e5](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/83293e5ca6bb5931b5cf961af17b4373a5a5a581))
+
+
+### Bug Fixes
+
+* **home:** use Unicode characters instead of HTML entity references ([9a73f73](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/9a73f73ceb00a7ed92bf5b644d254c9fd3e48d86))
+* **signup:** register custom domain via top-level wrangler routes ([5c95183](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/5c95183e0d08d40929708634dd76bf8dee21c0c6))
