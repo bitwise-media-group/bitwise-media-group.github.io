@@ -1,0 +1,35 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# Continuous integration — thin caller for the org's reusable ci workflow. It runs
+# the canonical Makefile gates (lint, build, test) as one parallel job each. For
+# this docs repo `make lint` carries the prose checks (markdownlint, prettier
+# --check) via Node; `make build` renders the Zensical site, which validates that it
+# compiles (the reusable CI sets up uv from pyproject.toml since v3.2.0) — CI never
+# publishes, that happens only on release (the `docs` job in release.yaml); and
+# `make test` is a no-op. coverage is off because the repo emits none.
+#
+# Toolchain versions: Node from .node-version, Python via uv from .python-version.
+# The reusable workflow also sets up Go from go.work for `go tool` access, harmless
+# here.
+#
+# The reusable workflow is pinned to a full commit SHA (tag in the comment) so a
+# moved tag can never change what runs; Dependabot keeps the pin fresh.
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# the reusable workflow's jobs only need contents:read; grant just that ceiling
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@4a154ffd7efbb6aff856386ec1def4b6dc364672 # v4.0.0
+    with:
+      # no coverage/test results are produced (make test is a no-op), so skip the
+      # Codecov upload job entirely
+      coverage: false

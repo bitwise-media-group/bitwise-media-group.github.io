@@ -1,0 +1,82 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# Keep the pinned addlicense tooling, npm lint tools, uv docs tooling, and
+# SHA-pinned actions fresh. There is no root Go module (only go.work + tools/), so
+# the only gomod entry is /tools.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /tools
+    # The pinned tools sit in `tool (...)` directives, so every require entry is
+    # `// indirect`. Dependabot only updates direct deps by default, so allow
+    # indirect ones too or these updates would never fire.
+    allow:
+      - dependency-type: all
+    cooldown:
+      default-days: 7
+    commit-message:
+      include: scope
+      prefix: build
+      prefix-development: build
+    schedule:
+      interval: daily
+    groups:
+      tools:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: deps
+      prefix-development: build
+      include: scope
+    cooldown:
+      default-days: 7
+      # our own actions ship straight through — no cooldown wait
+      exclude:
+        - bitwise-media-group/*
+    groups:
+      actions:
+        patterns:
+          - actions/*
+      github:
+        patterns:
+          - github/*
+      bitwise-media-group:
+        patterns:
+          - bitwise-media-group/*
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      dev-tooling:
+        patterns:
+          - "*"
+
+  # uv project deps (pyproject.toml + uv.lock) — currently just zensical, which
+  # builds and publishes the documentation site. Treated as build tooling.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      prefix-development: build
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      docs-tooling:
+        patterns:
+          - "*"
