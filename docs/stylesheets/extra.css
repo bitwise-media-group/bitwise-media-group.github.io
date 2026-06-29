@@ -710,6 +710,16 @@ a.bw-card:hover .bw-card__go {
 .bw-form .bw-btn {
   white-space: nowrap;
 }
+/* Status messages (ok / pending / error) share the form's centered 460px
+   column and left-align under the email field, with breathing room above. */
+.bw-signup__status {
+  max-width: 460px;
+  margin: 0 auto;
+  text-align: left;
+}
+.bw-signup__status > div {
+  margin-top: 12px;
+}
 .bw-signup__ok {
   display: inline-flex;
   align-items: center;

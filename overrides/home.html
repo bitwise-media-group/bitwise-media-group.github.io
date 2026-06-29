@@ -64,8 +64,8 @@ block tabs %} {{ super() }}
             </div>
             <div class="bw-hero__meta">
                 <div class="bw-avatars">
-                    <span class="bw-avatar">D</span>
-                    <span class="bw-avatar">D</span>
+                    <span class="bw-avatar">DH</span>
+                    <span class="bw-avatar">DM</span>
                 </div>
                 <span>Hosted by Deavon & Dean</span>
                 <span class="bw-badge">Coming soon ™</span>
@@ -239,8 +239,6 @@ block tabs %} {{ super() }}
                     />
                 </label>
                 <button type="submit" class="bw-btn bw-btn--primary">Notify me</button>
-                <!-- Cloudflare Turnstile widget. data-sitekey is the PUBLIC site key (safe to commit); replace the
-                placeholder before launch. Invisible until a challenge is needed (interaction-only). -->
                 <div
                     id="bw-turnstile"
                     class="bw-turnstile"
@@ -248,53 +246,55 @@ block tabs %} {{ super() }}
                     data-appearance="interaction-only"
                 ></div>
             </form>
-            <div class="bw-signup__ok bw-hidden" id="bw-signup-ok">
-                <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <path d="M20 6 9 17l-5-5" />
-                </svg>
-                You're on the list. Cheers!
+            <div class="bw-signup__status">
+                <div class="bw-signup__ok bw-hidden" id="bw-signup-ok">
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    You're on the list. Cheers!
+                </div>
+                <div class="bw-signup__pending bw-hidden" id="bw-signup-pending">
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.1"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    Almost there — check your inbox and click the confirmation link.
+                </div>
+                <div class="bw-signup__err bw-hidden" id="bw-signup-err" role="alert"></div>
             </div>
-            <div class="bw-signup__pending bw-hidden" id="bw-signup-pending">
-                <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                Almost there — check your inbox and click the confirmation link.
-            </div>
-            <div class="bw-signup__err bw-hidden" id="bw-signup-err" role="alert"></div>
         </div>
     </section>
 </div>
 <script>
-    // Newsletter signup, wired to the bw-signup Cloudflare Worker. Double opt-in:
-    // POST the email + Turnstile token; the Worker emails a magic link and we show
-    // a "check your inbox" state. The confirmed state (#bw-signup-ok) is shown only
-    // when the magic link redirects back with ?confirmed=1. The submit listener is
-    // delegated on document and per-render work runs via Material's document$ so it
-    // all survives zensical's instant navigation. Set up exactly once.
     (function () {
         if (window.__bwSignupInit) return;
         window.__bwSignupInit = true;
 
-        var WORKER = "https://api.bitwisemedia.uk";
+        // On localhost (make serve), talk to the local `wrangler dev` worker and
+        // use Cloudflare's public "always passes" Turnstile test key — the real
+        // site key is domain-locked to bitwisemedia.uk and errors (110200) on
+        // localhost. Production uses the real endpoint and the committed site key.
+        var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        var WORKER = isLocal ? "http://localhost:8787" : "https://api.bitwisemedia.uk";
+        var TEST_SITEKEY = "1x00000000000000000000AA";
         var widgetId = null;
 
         function show(id) {
@@ -323,8 +323,25 @@ block tabs %} {{ super() }}
         // so each page render renders it at most once.
         function renderWidget() {
             var box = document.getElementById("bw-turnstile");
-            if (!box || box.dataset.rendered || !window.turnstile) return;
-            widgetId = window.turnstile.render(box, { sitekey: box.dataset.sitekey });
+            if (!box || box.dataset.rendered) return;
+            // api.js is loaded async, so window.turnstile may not exist yet on the
+            // first render. Retry until it does — otherwise the widget never renders
+            // and every submit fails the empty-token check below.
+            if (!window.turnstile || !window.turnstile.render) {
+                window.setTimeout(renderWidget, 200);
+                return;
+            }
+            widgetId = window.turnstile.render(box, {
+                sitekey: isLocal ? TEST_SITEKEY : box.dataset.sitekey,
+                appearance: box.dataset.appearance || "always",
+                // This form sits on the home page, which can idle past the ~5-min
+                // Turnstile token lifetime. Re-run the challenge as soon as the
+                // token expires so a fresh one is ready whenever the user submits,
+                // rather than failing the empty-token check first.
+                "expired-callback": function () {
+                    if (window.turnstile && widgetId != null) window.turnstile.reset(widgetId);
+                },
+            });
             box.dataset.rendered = "1";
         }
 
