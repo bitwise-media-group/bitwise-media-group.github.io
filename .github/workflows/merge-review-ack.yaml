@@ -25,4 +25,4 @@ permissions: {}
 
 jobs:
   ack:
-    uses: bitwise-media-group/github-workflows/.github/workflows/merge-review-ack.yaml@4a154ffd7efbb6aff856386ec1def4b6dc364672 # v4.0.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/merge-review-ack.yaml@73ff756b071b98343bebb936f9c1a370ec5b6be0 # v4.0.1
