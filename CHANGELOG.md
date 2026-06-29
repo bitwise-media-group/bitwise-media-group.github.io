@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.2.0...v0.2.1) (2026-06-29)
+
+
+### Bug Fixes
+
+* **signup:** render Turnstile reliably and align form states ([6c7585e](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/6c7585e170e1d737fe3cc39f866b89dc75530bf9))
+
 ## [0.2.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.1.0...v0.2.0) (2026-06-29)
 
 
