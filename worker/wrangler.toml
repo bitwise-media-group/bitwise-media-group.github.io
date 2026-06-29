@@ -9,7 +9,16 @@
 name = "bw-signup"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
-workers_dev = true
+
+# Serve only from the branded custom domain (below), not *.workers.dev — which
+# would otherwise require registering a workers.dev subdomain on the account.
+workers_dev = false
+
+# Branded endpoint. Requires the bitwisemedia.uk zone on Cloudflare; on deploy
+# wrangler provisions the api.bitwisemedia.uk hostname and its TLS cert.
+# NOTE: routes/workers_dev are top-level keys and MUST stay above the first
+# [table] header below, or TOML folds them into that table (e.g. [vars]).
+routes = [{ pattern = "api.bitwisemedia.uk", custom_domain = true }]
 
 # Public, non-secret configuration.
 [vars]
@@ -18,11 +27,6 @@ SITE_URL = "https://oss.bitwisemedia.uk/"
 FROM_EMAIL = "BitWise Media Group <noreply@mail.bitwisemedia.uk>"
 EMAIL_PROVIDER = "resend"
 TOKEN_TTL_SECONDS = "86400"
-
-# Branded endpoint. Requires the bitwisemedia.uk zone on Cloudflare; on deploy
-# wrangler provisions the api.bitwisemedia.uk hostname and its TLS cert. Until
-# the zone is on Cloudflare, comment this out and use the *.workers.dev URL.
-routes = [{ pattern = "api.bitwisemedia.uk", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"
