@@ -17,3 +17,5 @@
 # Cloudflare Worker toolchain / runtime directories.
 /worker/node_modules/
 /worker/.wrangler/
+
+CHANGELOG.md
