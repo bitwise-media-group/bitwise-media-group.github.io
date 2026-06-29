@@ -208,6 +208,13 @@ async function sendVerificationEmail(env, email, verifyUrl) {
   if (env.EMAIL_PROVIDER === "resend") {
     return sendViaResend(env, email, verifyUrl);
   }
+  if (env.EMAIL_PROVIDER === "console") {
+    // Local dev only (set via worker/.dev.vars): no email service. Log the magic
+    // link so the verify flow can be exercised by opening it manually. Production
+    // sets EMAIL_PROVIDER=resend in wrangler.toml — never "console".
+    console.log(`[console email] verify link for ${email}: ${verifyUrl}`);
+    return;
+  }
   throw new Error(`unknown EMAIL_PROVIDER: ${env.EMAIL_PROVIDER}`);
 }
 
