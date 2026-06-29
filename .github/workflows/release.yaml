@@ -53,7 +53,7 @@ permissions:
 
 jobs:
   release:
-    uses: bitwise-media-group/github-workflows/.github/workflows/release.yaml@73ff756b071b98343bebb936f9c1a370ec5b6be0 # v4.0.1
+    uses: bitwise-media-group/github-workflows/.github/workflows/release.yaml@dd3767c59bbd9022eb503f6e85049df12a7bd9ea # v4.0.2
     with:
       # author the release PR as the FF Merge App so it can auto-merge (a
       # GITHUB_TOKEN-authored push fires no workflow_run to trigger the merge)
