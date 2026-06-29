@@ -27,7 +27,7 @@ routes = [{ pattern = "api.bitwisemedia.uk", custom_domain = true }]
 [[d1_databases]]
 binding = "DB"
 database_name = "bw-signup"
-database_id = "REPLACE_WITH_D1_DATABASE_ID" # from `wrangler d1 create bw-signup`
+database_id = "3d6cea0f-9697-43f3-8904-61953565c02a"  # from `wrangler d1 create bw-signup`
 migrations_dir = "migrations"
 
 # Per-IP rate limit for POST /subscribe (5 requests / 60s). The ratelimit
