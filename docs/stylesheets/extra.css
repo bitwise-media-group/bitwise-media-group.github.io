@@ -524,7 +524,8 @@ a.bw-card:hover .bw-card__go {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: auto;
+    padding-top: 20px;
 }
 .bw-tag {
     display: inline-flex;
