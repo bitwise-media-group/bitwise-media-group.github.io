@@ -333,7 +333,15 @@ block tabs %} {{ super() }}
             }
             widgetId = window.turnstile.render(box, {
                 sitekey: isLocal ? TEST_SITEKEY : box.dataset.sitekey,
-                appearance: box.dataset.appearance || "always",
+                // Production keeps the interaction-only (invisible-unless-
+                // challenged) appearance. Locally (make serve) the test key
+                // always passes without interaction, so force the widget visible
+                // to make its layout/styling reviewable.
+                appearance: isLocal ? "always" : box.dataset.appearance || "always",
+                // Fill the form's input column (its grid cell) rather than the
+                // fixed 300px "normal" size, so the widget matches the email
+                // field's width and left edge.
+                size: "flexible",
                 // This form sits on the home page, which can idle past the ~5-min
                 // Turnstile token lifetime. Re-run the challenge as soon as the
                 // token expires so a fresh one is ready whenever the user submits,
@@ -360,9 +368,31 @@ block tabs %} {{ super() }}
             }
         }
 
+        // Localhost-only: ?state=ok|pending|err renders that status block on its
+        // own so each can be styled/reviewed without driving the whole signup
+        // flow. Ignored in production.
+        function handlePreviewParam() {
+            if (!isLocal) return;
+            var s = new URLSearchParams(location.search).get("state");
+            if (!s) return;
+            hide("bw-signup-ok");
+            hide("bw-signup-pending");
+            hide("bw-signup-err");
+            if (s === "ok") {
+                hide("bw-signup-form");
+                show("bw-signup-ok");
+            } else if (s === "pending") {
+                hide("bw-signup-form");
+                show("bw-signup-pending");
+            } else if (s === "err") {
+                fail("That email doesn't look right — please check it.");
+            }
+        }
+
         function onRender() {
             renderWidget();
             handleConfirmedParam();
+            handlePreviewParam();
         }
 
         // document$ replays the current document on subscribe and emits again on
