@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="322" viewBox="0 0 322 322" role="img" aria-label="dotty">
+  <g transform="translate(11,11)">
+    <rect x="0.75" y="0.75" width="298.5" height="298.5" rx="18" fill="#1f1d15" stroke="#f5c518" stroke-opacity="0.30" stroke-width="1.5"/>
+    <text x="22" y="46" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="22" font-weight="800" fill="#f5c518">dotty()</text>
+    <g transform="translate(256,22) scale(0.7)" fill="none" stroke="#f5c518" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+    <text x="22" y="92" font-family="Hanken Grotesk,'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#f4efdd" letter-spacing="-0.3">dotty</text>
+    <text font-family="Hanken Grotesk,'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#a39a77" letter-spacing="0.1"><tspan x="22" y="122">A precise, technical dotfile and</tspan><tspan x="22" y="141">config engine — declarative,</tspan><tspan x="22" y="160">reproducible, zero ambiguity.</tspan><tspan x="22" y="179">Bring order to your machines.</tspan></text>
+    <rect x="22.0" y="250" width="88.8" height="24" rx="7" fill="none" stroke="#a39a77" stroke-opacity="0.5"/><circle cx="36.0" cy="262.0" r="3" fill="#f5c518"/><text x="46.0" y="265.6" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#a39a77">dotfiles</text><rect x="118.8" y="250" width="75.6" height="24" rx="7" fill="none" stroke="#a39a77" stroke-opacity="0.5"/><circle cx="132.8" cy="262.0" r="3" fill="#f5c518"/><text x="142.8" y="265.6" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#a39a77">config</text>
+  </g>
+</svg>
