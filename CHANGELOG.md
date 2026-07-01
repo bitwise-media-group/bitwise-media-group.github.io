@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.2.1...v0.3.0) (2026-07-01)
+
+
+### Features
+
+* **assets:** add bitwise/evolve/dotty project cards for the org profile ([5faa47b](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/5faa47bec4afe14b9ee80cb39369bc4681e73238))
+* **signup:** align the Turnstile widget to the email input and emphasize the success state ([cc788e9](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/cc788e93458384653afdd5780217f04e83c0716e))
+
 ## [0.2.1](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.2.0...v0.2.1) (2026-06-29)
 
 
