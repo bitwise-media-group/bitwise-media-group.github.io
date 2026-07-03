@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.3.0...v0.4.0) (2026-07-03)
+
+
+### Features
+
+* **home:** replace contribute tile with gh-claude project card ([5114d76](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/5114d76e03998ca11d9e53f09e0b114fad81e3de))
+
 ## [0.3.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.2.1...v0.3.0) (2026-07-01)
 
 
