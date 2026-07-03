@@ -597,20 +597,18 @@ a.bw-card:hover .bw-card__go {
 .bw-card--dotty h3 {
   color: #f4efdd;
 }
-.bw-card--add {
-  border-style: dashed;
-  border-color: var(--bw-line-2);
-  justify-content: center;
-  gap: 11px;
-  align-items: flex-start;
+.bw-card--gh-claude {
+  background: #211712;
+  border-color: #3a2a20;
+  color: #b9a597;
+  --bw-card-muted: #b9a597;
+  --bw-card-accent: #d97757;
 }
-.bw-card--add .bw-card__glyph {
-  color: var(--bw-faint);
+.bw-card--gh-claude .bw-card__mark {
+  color: #d97757;
 }
-.bw-card--add h3 {
-  margin: 0;
-  font-size: 18px;
-  color: var(--bw-fg);
+.bw-card--gh-claude h3 {
+  color: #f6ede6;
 }
 
 /* QUOTE BAND (always warm-dark) --------------------------- */
