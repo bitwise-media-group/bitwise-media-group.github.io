@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.4.0...v0.5.0) (2026-07-03)
+
+
+### Features
+
+* **assets:** add gh-claude project card for the org profile ([6a50daf](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/6a50daf254ef56300ffc5a81350eb9bc8614d87b))
+
 ## [0.4.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.3.0...v0.4.0) (2026-07-03)
 
 
