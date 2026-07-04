@@ -10,8 +10,8 @@
 # `make test` is a no-op. coverage is off because the repo emits none.
 #
 # Toolchain versions: Node from .node-version, Python via uv from .python-version.
-# The reusable workflow also sets up Go from go.work for `go tool` access, harmless
-# here.
+# The reusable workflow also sets up Go from make/.go-version so the pinned
+# addlicense CLI can install from the make library's .addlicense-version pin.
 #
 # The reusable workflow is pinned to a full commit SHA (tag in the comment) so a
 # moved tag can never change what runs; Dependabot keeps the pin fresh.
@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   ci:
-    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@2f3418bdbc1e4c51b0504b736a75d66f09bebe6a # v4.1.0
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@a28e6738bc4f912322f9e66e9e90e7de789c4ad3 # v4.3.1
     with:
       # no coverage/test results are produced (make test is a no-op), so skip the
       # Codecov upload job entirely

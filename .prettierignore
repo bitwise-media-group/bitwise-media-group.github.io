@@ -18,4 +18,8 @@
 /worker/node_modules/
 /worker/.wrangler/
 
+# Shared Makefile library submodule (linted in its own repo) and on-demand tool bin
+/make/
+/.bin/
+
 CHANGELOG.md

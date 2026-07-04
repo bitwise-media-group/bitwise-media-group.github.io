@@ -28,3 +28,5 @@ ignores:
   - ".venv/**"
   - "site/**"
   - "CHANGELOG.md"
+  # shared Makefile library submodule — linted in its own repo
+  - "make/**"

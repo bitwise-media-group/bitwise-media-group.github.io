@@ -1,0 +1,13 @@
+.git/**
+node_modules/**
+.claude/**
+site/**
+.venv/**
+.cache/**
+make/**
+.bin/**
+worker/node_modules/**
+worker/.wrangler/**
+
+CHANGELOG.md
+commit.sh
