@@ -1,0 +1,30 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+#
+# Repo-local tasks: the bw-signup Cloudflare Worker (worker/ has its own
+# package.json) and the full local dev stack. The docs-only preview (`serve`)
+# comes from the docs-site archetype.
+
+# Dependencies for the signup worker. sources/outputs replace the old
+# touch-sentinel: the install is skipped while the lockfile copy npm leaves in
+# node_modules is newer than the manifests.
+[worker-install]
+hide = true
+dir = "{{cwd}}"
+sources = ["worker/package.json", "worker/package-lock.json"]
+outputs = ["worker/node_modules/.package-lock.json"]
+run = "cd worker && npm ci --no-fund"
+
+# Full local dev stack: the docs site (the archetype `serve` renders docs only)
+# plus the signup worker. raw: both processes stream to the terminal until ^C.
+[dev]
+description = "serve the docs site + local signup worker (Ctrl+C stops both)"
+dir = "{{cwd}}"
+raw = true
+depends = ["sync", "worker-install"]
+run = """
+npm --prefix worker run migrate:local >/dev/null
+trap 'kill 0' INT TERM EXIT
+( cd worker && npx wrangler dev --port 8787 ) &
+uv run zensical serve
+"""

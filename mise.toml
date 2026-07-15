@@ -1,0 +1,10 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+#
+# github.io consumes the shared toolchain (bitwise-media-group/toolchain) as
+# the .mise/ submodule: pinned tools + the docs-site task archetype come from
+# there (prose + license lint, the zensical site build, `serve`), and the
+# Makefile is a thin forwarder (.mise/mise.mk). Repo-local tasks for the
+# bw-signup Cloudflare Worker live in tasks.toml.
+[task_config]
+includes = [".mise/tasks/docs-site.toml", "tasks.toml"]

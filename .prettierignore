@@ -19,7 +19,6 @@
 /worker/.wrangler/
 
 # Shared Makefile library submodule (linted in its own repo) and on-demand tool bin
-/make/
-/.bin/
+/.mise/
 
 CHANGELOG.md

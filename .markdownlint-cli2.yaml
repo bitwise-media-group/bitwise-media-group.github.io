@@ -21,7 +21,7 @@ globs:
   - "**/*.md"
 
 ignores:
-  - "node_modules/**"
+  - "**/node_modules/**"
   - ".claude/**"
   - "e2e/**"
   - "dist/**"
@@ -29,4 +29,4 @@ ignores:
   - "site/**"
   - "CHANGELOG.md"
   # shared Makefile library submodule — linted in its own repo
-  - "make/**"
+  - ".mise/**"

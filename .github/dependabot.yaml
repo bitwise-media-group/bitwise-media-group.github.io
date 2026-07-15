@@ -3,19 +3,19 @@
 
 # Keep the shared Makefile library submodule, npm lint tools, uv docs tooling,
 # and SHA-pinned actions fresh. The pinned addlicense CLI now comes from the
-# make/ submodule's .addlicense-version pin, not a tools/go.mod.
+# toolchain submodule (.mise/)'s .addlicense-version pin, not a tools/go.mod.
 version: 2
 updates:
   # The pinned addlicense CLI no longer lives in a tools/go.mod — it comes from
-  # the make/ submodule's .addlicense-version pin. Track the submodule so a
+  # the toolchain submodule (.mise/)'s .addlicense-version pin. Track the submodule so a
   # library release (a new `release` branch head) flows here as a bump.
   - package-ecosystem: gitsubmodule
     directory: /
     cooldown:
       default-days: 7
-      # our own make/ submodule ships straight through — no cooldown wait
+      # our own toolchain submodule (.mise/) ships straight through — no cooldown wait
       exclude:
-        - make
+        - .mise
     commit-message:
       include: scope
       prefix: build
@@ -47,23 +47,6 @@ updates:
         patterns:
           - bitwise-media-group/*
 
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    commit-message:
-      prefix: build
-      prefix-development: build
-      include: scope
-    cooldown:
-      default-days: 7
-    groups:
-      dev-tooling:
-        patterns:
-          - "*"
-
-  # The bw-signup Worker's own npm deps (worker/package.json + lockfile) —
-  # currently just wrangler, the Cloudflare deploy tool.
   - package-ecosystem: npm
     directory: /worker
     schedule:
