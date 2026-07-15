@@ -597,6 +597,55 @@ a.bw-card:hover .bw-card__go {
 .bw-card--dotty h3 {
   color: #f4efdd;
 }
+.bw-card--patchy {
+  background: #0c140e;
+  border-color: rgba(120, 214, 75, 0.3);
+  color: #98ab9b;
+  --bw-card-muted: #98ab9b;
+  --bw-card-accent: #78d64b;
+}
+.bw-card--patchy .bw-card__mark {
+  color: #9be66a;
+}
+.bw-patchy-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.bw-patchy-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  overflow: visible;
+}
+.bw-patchy-mark > rect {
+  fill: #17251a;
+  stroke: #354a39;
+  stroke-width: 3;
+}
+.bw-patchy-mark ellipse {
+  fill: #a47a55;
+}
+.bw-patchy-mark__hole {
+  fill: none;
+  stroke: #d7e7d7;
+  stroke-width: 3;
+  opacity: 0.35;
+}
+.bw-patchy-mark__blades {
+  fill: none;
+  stroke: #9be66a;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.bw-patchy-mark__turf {
+  fill: #78d64b;
+  stroke: #9be66a;
+  stroke-width: 2;
+}
+.bw-card--patchy h3 {
+  color: #edf7ee;
+}
 .bw-card--gh-claude {
   background: #211712;
   border-color: #3a2a20;

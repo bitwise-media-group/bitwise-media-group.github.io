@@ -5,8 +5,8 @@
 {# overrides/home.html — Custom landing for the BitWise Media Group org site. Injected full-bleed between the
 (terracotta-skinned) Material header and the page body via the `tabs` block. The normal article `content` block is
 emptied; index.md sets `hide: [navigation, toc]`. Warm parent brand (terracotta on cream); the open-source cards carry
-the sub-brands' own dark looks inline and link out to their docs (/evolve, /dotty). #} {% extends "main.html" %} {%
-block tabs %} {{ super() }}
+the sub-brands' own dark looks inline and link out to their docs. #} {% extends "main.html" %} {% block tabs %} {{
+super() }}
 <div class="bw">
     <!-- HERO — podcast, coming soon -->
     <header class="bw-hero" id="podcast">
@@ -130,10 +130,21 @@ block tabs %} {{ super() }}
                         <span class="bw-tag">go</span>
                     </div>
                 </a>
-                <!-- dotty -->
-                <a class="bw-card bw-card--dotty" href="/dotty/">
+                <!-- patchy -->
+                <a class="bw-card bw-card--patchy" href="/patchy/">
                     <div class="bw-card__top">
-                        <span class="bw-card__mark">dotty()</span>
+                        <span class="bw-card__mark bw-patchy-wordmark" role="img" aria-label="Patchy">
+                            <svg class="bw-patchy-mark" viewBox="0 0 64 64" aria-hidden="true">
+                                <rect x="2" y="2" width="60" height="60" rx="15" />
+                                <ellipse cx="27" cy="44" rx="15" ry="7" />
+                                <path class="bw-patchy-mark__hole" d="M13 42c4-6 23-7 29 0" />
+                                <path class="bw-patchy-mark__blades" d="M45 35 42 19M49 34l6-14" />
+                                <g transform="rotate(-7 43 39)">
+                                    <rect class="bw-patchy-mark__turf" x="29" y="31" width="27" height="15" rx="3" />
+                                </g>
+                            </svg>
+                            <span>patchy</span>
+                        </span>
                         <svg
                             class="bw-card__go"
                             width="18"
@@ -149,14 +160,14 @@ block tabs %} {{ super() }}
                             <path d="M7 17 17 7" />
                         </svg>
                     </div>
-                    <h3>dotty</h3>
+                    <h3>patchy</h3>
                     <p>
-                        A precise, technical dotfile and config engine — declarative, reproducible, zero ambiguity.
-                        Bring order to your machines.
+                        Security findings in, review-ready patches out — GitHub issues coordinate isolated coding
+                        agents. Humans merge every fix.
                     </p>
                     <div class="bw-card__tags">
-                        <span class="bw-tag">dotfiles</span>
-                        <span class="bw-tag">config</span>
+                        <span class="bw-tag">security</span>
+                        <span class="bw-tag">agents</span>
                         <span class="bw-tag">go</span>
                     </div>
                 </a>
@@ -187,6 +198,36 @@ block tabs %} {{ super() }}
                     <div class="bw-card__tags">
                         <span class="bw-tag">gh cli</span>
                         <span class="bw-tag">credentials</span>
+                        <span class="bw-tag">go</span>
+                    </div>
+                </a>
+                <!-- dotty -->
+                <a class="bw-card bw-card--dotty" href="/dotty/">
+                    <div class="bw-card__top">
+                        <span class="bw-card__mark">dotty()</span>
+                        <svg
+                            class="bw-card__go"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.9"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M7 7h10v10" />
+                            <path d="M7 17 17 7" />
+                        </svg>
+                    </div>
+                    <h3>dotty</h3>
+                    <p>
+                        A precise, technical dotfile and config engine — declarative, reproducible, zero ambiguity.
+                        Bring order to your machines.
+                    </p>
+                    <div class="bw-card__tags">
+                        <span class="bw-tag">dotfiles</span>
+                        <span class="bw-tag">config</span>
                         <span class="bw-tag">go</span>
                     </div>
                 </a>
@@ -458,4 +499,4 @@ block tabs %} {{ super() }}
         });
     })();
 </script>
-{% endblock %} {% block content %}{% endblock %}
+{% endblock %} {% block content %} {% endblock %}
