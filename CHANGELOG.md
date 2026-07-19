@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.5.0...v0.6.0) (2026-07-19)
+
+
+### Features
+
+* add patchy to the oss projects ([65ccf86](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/65ccf86979d5f45662ea7961240a83a5467d3fbc))
+
 ## [0.5.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.4.0...v0.5.0) (2026-07-03)
 
 
