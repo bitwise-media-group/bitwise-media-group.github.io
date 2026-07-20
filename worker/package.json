@@ -10,6 +10,6 @@
     "migrate:remote": "wrangler d1 migrations apply bw-signup --remote"
   },
   "devDependencies": {
-    "wrangler": "^4.107.1"
+    "wrangler": "^4.110.0"
   }
 }
