@@ -10,7 +10,7 @@
 # RESEND_API_KEY) are set out-of-band with `wrangler secret put`, never in CI.
 #
 # Actions are pinned to a full commit SHA (tag in the comment) so a moved tag
-# can never change what runs; Dependabot (github-actions) keeps the pins fresh.
+# can never change what runs; Renovate keeps the pins fresh.
 name: Deploy Worker
 
 on:
