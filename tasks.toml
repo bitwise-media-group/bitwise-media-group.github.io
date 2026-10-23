@@ -3,7 +3,7 @@
 #
 # Repo-local tasks: the bw-signup Cloudflare Worker (worker/ has its own
 # package.json) and the full local dev stack. The docs-only preview (`serve`)
-# comes from the docs-site archetype.
+# comes from the python archetype.
 
 # Dependencies for the signup worker. sources/outputs replace the old
 # touch-sentinel: the install is skipped while the lockfile copy npm leaves in
