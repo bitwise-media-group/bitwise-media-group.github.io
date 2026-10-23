@@ -2,9 +2,15 @@
 # SPDX-License-Identifier: MIT
 #
 # github.io consumes the shared toolchain (bitwise-media-group/toolchain) as
-# the .mise/ submodule: pinned tools + the docs-site task archetype come from
-# there (prose + license lint, the zensical site build, `serve`), and the
-# Makefile is a thin forwarder (.mise/mise.mk). Repo-local tasks for the
-# bw-signup Cloudflare Worker live in tasks.toml.
+# the .mise/ submodule: pinned tools, the common tasks (prose + license +
+# workflow lint) and the python archetype (the zensical site build, `serve`)
+# come from there, and the Makefile is a thin forwarder
+# (.mise/archetypes/python/include.mk). No runtime pin: uv provisions Python
+# from .python-version. Repo-local tasks for the bw-signup Cloudflare Worker
+# live in tasks.toml.
 [task_config]
-includes = [".mise/tasks/docs-site.toml", "tasks.toml"]
+includes = [
+  ".mise/common/tasks.toml",
+  ".mise/archetypes/python/tasks.toml",
+  "tasks.toml",
+]
