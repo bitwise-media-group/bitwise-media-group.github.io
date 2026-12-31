@@ -41,23 +41,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # wrangler authenticates with the Cloudflare token; don't leave the GITHUB_TOKEN in .git/config
-          submodules: true # fetch the shared toolchain (.mise/), which pins the Node runtime
+          submodules: true # fetch the shared toolchain (.mise/), whose task files mise.toml includes
 
-      # mise provisions the Node runtime from the toolchain's pin
-      # (.mise/config.toml), installed with --locked so it verifies against
-      # the library's mise.lock — the same pin every other job and local
-      # checkout uses, so the deploy can't drift from it. Mirrors the reusable
-      # CI workflow's setup step (same action pin, mise version, and binary
-      # sha256), but install_args limits the install to node alone — this
-      # workflow needs no other tools, and the cache key's install_args hash
-      # keeps the node-only cache separate from CI's full-toolset cache.
+      # mise provisions the Node runtime from the root mise.toml pin, verified
+      # against the root mise.lock — the same pin local checkouts use, so the
+      # deploy can't drift from it. Like the reusable CI workflow's setup step,
+      # it sets no sha256 input, so the action verifies mise against the
+      # release's signed packslip; unlike it, install_args limits the install to
+      # node alone — this workflow needs no other tools, and the cache key's
+      # install_args hash keeps the node-only cache separate from CI's
+      # full-toolset cache.
       - name: Setup mise
-        uses: jdx/mise-action@94c60b39bc2d90ab2f9bab27f38d3cc4812c1834 # v5.1.0
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: v2026.10.1
-          # sha256 of the linux-x64 mise binary for the version above, from the release's
-          # SHASUMS256.txt -- the action verifies the extracted binary, not the archive
-          sha256: 31e6859cf639ed4594906da3fcd0fe2055e9daddae75e9786dbe50b3fb3c0f4a
+          version: v2026.12.19
           install_args: node
 
       - run: npm ci

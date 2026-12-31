@@ -5,9 +5,15 @@
 # the .mise/ submodule: pinned tools, the common tasks (prose + license +
 # workflow lint) and the python archetype (the zensical site build, `serve`)
 # come from there, and the Makefile is a thin forwarder
-# (.mise/archetypes/python/include.mk). No runtime pin: uv provisions Python
-# from .python-version. Repo-local tasks for the bw-signup Cloudflare Worker
-# live in tasks.toml.
+# (.mise/archetypes/python/include.mk). uv provisions Python from
+# .python-version. Repo-local tasks for the bw-signup Cloudflare Worker live in
+# tasks.toml.
+
+[tools]
+# runtime for the signup worker (npm + wrangler), here and in worker-deploy.yaml;
+# the toolchain does not pin node
+node = "26.15.1"
+
 [task_config]
 includes = [
   ".mise/common/tasks.toml",
