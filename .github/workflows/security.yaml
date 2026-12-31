@@ -1,0 +1,43 @@
+# Copyright 2026 Bitwise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# Security analysis — thin caller for the org's reusable security workflow. It runs
+# CodeQL over the repository's GitHub Actions workflows (build-free) on every push
+# and pull request plus a weekly scheduled run so newly published queries reach
+# already-merged code.
+#
+# languages is pinned to "actions": the site itself has no product code to scan.
+# The only first-party JavaScript is the small signup Worker under worker/, whose
+# package.json is not at the repo root, so detection would not add a
+# javascript-typescript leg for it either.
+#
+# Code scanning uploads need a public repository (or a GitHub Code Security
+# license); on a private repository without one, this workflow fails.
+#
+# The reusable workflow is pinned to a full commit SHA (tag in the comment) so a
+# moved tag can never change what runs; Renovate keeps the pin fresh.
+name: Security Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "28 20 * * 4"
+
+# ceiling for the reusable workflow's analyze job
+permissions:
+  # upload analysis results to code scanning
+  security-events: write
+  # fetch internal or private CodeQL packs
+  packages: read
+  # only required for workflows in private repositories
+  actions: read
+  # check out the repository
+  contents: read
+
+jobs:
+  analyze:
+    uses: bitwise-media-group/github-workflows/.github/workflows/security.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
+    with:
+      languages: actions
