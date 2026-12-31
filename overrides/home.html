@@ -171,10 +171,18 @@ super() }}
                         <span class="bw-tag">go</span>
                     </div>
                 </a>
-                <!-- gh-claude -->
-                <a class="bw-card bw-card--gh-claude" href="/gh-claude/">
+                <!-- tldr -->
+                <a class="bw-card bw-card--tldr" href="/tldr/">
                     <div class="bw-card__top">
-                        <span class="bw-card__mark">gh claude</span>
+                        <span class="bw-card__mark bw-tldr-wordmark" role="img" aria-label="tldr">
+                            <svg class="bw-tldr-mark" viewBox="0 0 32 32" aria-hidden="true">
+                                <path class="bw-tldr-mark__live" d="M3 5.5 9.5 8.5 3 11.5Z" />
+                                <rect class="bw-tldr-mark__live" x="12" y="6" width="17" height="5" rx="1.6" />
+                                <rect x="12" y="13.5" width="17" height="5" rx="1.6" opacity="0.75" />
+                                <rect x="12" y="21" width="17" height="5" rx="1.6" opacity="0.4" />
+                            </svg>
+                            <span>tldr</span>
+                        </span>
                         <svg
                             class="bw-card__go"
                             width="18"
@@ -190,14 +198,14 @@ super() }}
                             <path d="M7 17 17 7" />
                         </svg>
                     </div>
-                    <h3>gh-claude</h3>
+                    <h3>tldr</h3>
                     <p>
-                        Temporary, read-only GitHub credentials for Claude Code — issued on demand and expired by
-                        design, so agents never hold long-lived tokens.
+                        Private docs, served like GitHub Pages — every project's static site from your own GCS or S3
+                        bucket, behind an OIDC sign-in, with atomic publishes. One Go binary.
                     </p>
                     <div class="bw-card__tags">
-                        <span class="bw-tag">gh cli</span>
-                        <span class="bw-tag">credentials</span>
+                        <span class="bw-tag">docs</span>
+                        <span class="bw-tag">oidc</span>
                         <span class="bw-tag">go</span>
                     </div>
                 </a>

@@ -646,18 +646,31 @@ a.bw-card:hover .bw-card__go {
 .bw-card--patchy h3 {
   color: #edf7ee;
 }
-.bw-card--gh-claude {
-  background: #211712;
-  border-color: #3a2a20;
-  color: #b9a597;
-  --bw-card-muted: #b9a597;
-  --bw-card-accent: #d97757;
+/* tldr: blue is structure; green marks only the live deploy in the mark */
+.bw-card--tldr {
+  background: #0c1f33;
+  border-color: #20405e;
+  color: #92aac0;
+  --bw-card-muted: #92aac0;
+  --bw-card-accent: #5aa2ff;
 }
-.bw-card--gh-claude .bw-card__mark {
-  color: #d97757;
+.bw-card--tldr .bw-card__mark,
+.bw-card--tldr h3 {
+  color: #eaf2f8;
 }
-.bw-card--gh-claude h3 {
-  color: #f6ede6;
+.bw-tldr-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.bw-tldr-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  fill: #5aa2ff;
+}
+.bw-tldr-mark__live {
+  fill: #3ddc97;
 }
 
 /* QUOTE BAND (always warm-dark) --------------------------- */

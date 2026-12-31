@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="322" viewBox="0 0 322 322" role="img" aria-label="tldr">
+  <g transform="translate(11,11)">
+    <rect x="0.75" y="0.75" width="298.5" height="298.5" rx="18" fill="#0c1f33" stroke="#5aa2ff" stroke-opacity="0.30" stroke-width="1.5"/>
+    <g transform="translate(19.3,19) scale(0.9)">
+      <path d="M3 5.5 9.5 8.5 3 11.5Z" fill="#3ddc97"/>
+      <rect x="12" y="6" width="17" height="5" rx="1.6" fill="#3ddc97"/>
+      <rect x="12" y="13.5" width="17" height="5" rx="1.6" fill="#5aa2ff" opacity="0.75"/>
+      <rect x="12" y="21" width="17" height="5" rx="1.6" fill="#5aa2ff" opacity="0.4"/>
+    </g>
+    <text x="56" y="42" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="20" font-weight="800" fill="#eaf2f8">tldr</text>
+    <g transform="translate(256,22) scale(0.7)" fill="none" stroke="#5aa2ff" stroke-opacity="0.6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+    <text x="22" y="92" font-family="Hanken Grotesk,'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#eaf2f8" letter-spacing="-0.3">tldr</text>
+    <text font-family="Hanken Grotesk,'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#92aac0" letter-spacing="0.1"><tspan x="22" y="122">Private docs, served like GitHub</tspan><tspan x="22" y="141">Pages — every project’s site from</tspan><tspan x="22" y="160">your own bucket, behind an OIDC</tspan><tspan x="22" y="179">sign-in. One Go binary.</tspan></text>
+    <rect x="22.0" y="250" width="62.4" height="24" rx="7" fill="none" stroke="#92aac0" stroke-opacity="0.5"/><circle cx="36.0" cy="262.0" r="3" fill="#5aa2ff"/><text x="46.0" y="265.6" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#92aac0">docs</text><rect x="92.4" y="250" width="62.4" height="24" rx="7" fill="none" stroke="#92aac0" stroke-opacity="0.5"/><circle cx="106.4" cy="262.0" r="3" fill="#5aa2ff"/><text x="116.4" y="265.6" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#92aac0">oidc</text><rect x="162.8" y="250" width="49.2" height="24" rx="7" fill="none" stroke="#92aac0" stroke-opacity="0.5"/><circle cx="176.8" cy="262.0" r="3" fill="#5aa2ff"/><text x="186.8" y="265.6" font-family="'JetBrains Mono',ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="500" fill="#92aac0">go</text>
+  </g>
+</svg>
