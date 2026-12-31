@@ -2,16 +2,14 @@
 # SPDX-License-Identifier: MIT
 
 # Continuous integration — thin caller for the org's reusable ci workflow. It runs
-# the canonical Makefile gates (lint, build, test) as one parallel job each. For
-# this docs repo `make lint` carries the prose checks (markdownlint, prettier
-# --check) via Node; `make build` renders the Zensical site, which validates that it
-# compiles (the reusable CI sets up uv from pyproject.toml since v3.2.0) — CI never
-# publishes, that happens only on release (the `docs` job in release.yaml); and
-# `make test` is a no-op. coverage is off because the repo emits none.
+# the canonical mise tasks (lint, build, test, docs-build) as one parallel job each.
+# For this docs repo `lint` carries the license, workflow and prose checks (bun lint,
+# bun fmt --check); `build` and `docs-build` render the Zensical site, which validates
+# that it compiles — CI never publishes, that happens only on release (the `docs` job
+# in release.yaml); and `test` is a no-op. coverage is off because the repo emits none.
 #
-# Toolchain versions: Node from .node-version, Python via uv from .python-version.
-# The reusable workflow also sets up Go from make/.go-version so the pinned
-# addlicense CLI can install from the make library's .addlicense-version pin.
+# Toolchain versions: the shared pins come from .mise/, Node (for the signup worker)
+# from the root mise.toml, and Python via uv from .python-version.
 #
 # The reusable workflow is pinned to a full commit SHA (tag in the comment) so a
 # moved tag can never change what runs; Renovate keeps the pin fresh.
@@ -28,7 +26,7 @@ permissions:
 
 jobs:
   ci:
-    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@437369afd3c617ae0cd06085e281574c7eb560a2 # v8.0.1
+    uses: bitwise-media-group/github-workflows/.github/workflows/ci.yaml@08836487d2ae5f92ae1d635ec0f43d2777577f5b # v9.0.0
     with:
       # no coverage/test results are produced (make test is a no-op), so skip the
       # Codecov upload job entirely
