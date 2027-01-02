@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.7.0...v0.7.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update jdx/mise-action action to v5.8.0 ([#112](https://github.com/bitwise-media-group/bitwise-media-group.github.io/issues/112)) ([b4555f6](https://github.com/bitwise-media-group/bitwise-media-group.github.io/commit/b4555f6761199f5832320b4204ceb497b538b4f5))
+
 ## [0.7.0](https://github.com/bitwise-media-group/bitwise-media-group.github.io/compare/v0.6.0...v0.7.0) (2026-12-31)
 
 
